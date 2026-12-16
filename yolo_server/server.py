@@ -74,10 +74,14 @@ if HAS_CUDA:
     torch.backends.cudnn.allow_tf32 = True
 print(f"[inference] device={DEVICE} ({DEVICE_NAME}) imgsz={INFER_IMGSZ}")
 
-MODEL_PATH = os.environ.get(
-    "YOLO_MODEL_PATH",
-    r"c:\Users\CHINH\OneDrive\Tài liệu\DACN2\best (3).pt",
-)
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_MODEL = os.path.join(REPO_ROOT, "best (3).pt")
+MODEL_PATH = os.environ.get("YOLO_MODEL_PATH", DEFAULT_MODEL)
+if not os.path.isfile(MODEL_PATH):
+    raise FileNotFoundError(
+        f"Không tìm thấy model tại: {MODEL_PATH}\n"
+        "Đặt biến môi trường YOLO_MODEL_PATH tới file .pt của bạn."
+    )
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

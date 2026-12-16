@@ -1,6 +1,6 @@
 # DACN2 — Bottle & Can Counter (YOLOv8 + ByteTrack)
 
-Hệ thống đếm chai/lôn gồm 2 phần:
+Hệ thống đếm chai/lon gồm 2 phần:
 
 - **`yolo_server/`** — Server FastAPI chạy YOLOv8 + ByteTrack (chạy trên máy tính).
 - **`mobile_app/`** — App Expo (React Native) để camera, upload video và xem thống kê.

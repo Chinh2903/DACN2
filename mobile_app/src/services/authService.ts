@@ -101,6 +101,11 @@ export async function restoreAuthSession(): Promise<AuthUser | null> {
   return store.currentUser ?? null;
 }
 
+export async function listAccounts(): Promise<AuthUser[]> {
+  const store = await loadStore();
+  return store.accounts.map(toPublicUser);
+}
+
 export async function loginAccount(
   emailInput: string,
   passwordInput: string,

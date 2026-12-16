@@ -8,18 +8,20 @@ import {
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { COLORS, SPACING } from '../theme';
-import { CountsState, DetectionEvent } from '../types';
+import { CountSnapshot, CountsState, DetectionEvent } from '../types';
 
 interface Props {
   counts: CountsState;
   history: DetectionEvent[];
   onClearHistory: () => void;
+  onShare?: (snapshot?: CountSnapshot) => void;
 }
 
 export const AnalyticsScreen: React.FC<Props> = ({
   counts,
   history,
   onClearHistory,
+  onShare,
 }) => {
   const total = counts.bottle + counts.can;
   const bottlePct = total > 0 ? Math.round((counts.bottle / total) * 100) : 50;
@@ -29,7 +31,18 @@ export const AnalyticsScreen: React.FC<Props> = ({
     <View style={styles.container}>
       {/* Ratio Card */}
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Tỷ lệ phân loại Chai / Lon</Text>
+        <View style={styles.cardHeader}>
+          <Text style={styles.cardTitle}>Tỷ lệ phân loại Chai / Lon</Text>
+          {onShare && (
+            <TouchableOpacity
+              style={styles.shareBtn}
+              onPress={() => onShare({ bottle: counts.bottle, can: counts.can })}
+            >
+              <Ionicons name="share-social-outline" size={14} color={COLORS.accent} />
+              <Text style={styles.shareText}>Chia sẻ</Text>
+            </TouchableOpacity>
+          )}
+        </View>
 
         <View style={styles.ratioNumbers}>
           <View>
@@ -154,6 +167,27 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 15,
     fontWeight: '700',
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  shareBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+    backgroundColor: COLORS.accentBg,
+    borderWidth: 1,
+    borderColor: COLORS.accent,
+  },
+  shareText: {
+    color: COLORS.accent,
+    fontSize: 11,
+    fontWeight: '800',
   },
   ratioNumbers: {
     flexDirection: 'row',

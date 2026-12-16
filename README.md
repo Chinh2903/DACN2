@@ -23,8 +23,8 @@ DACN2/
 │   └── outputs/          # Video kết quả sau khi xử lý (tự tạo)
 ├── mobile_app/           # App Expo + React Native
 │   └── src/
-│       ├── screens/      # Monitor, Upload, Analytics, Settings, Auth
-│       └── services/     # detectionService, authService
+│       ├── screens/      # Monitor, Upload, Analytics, Social, Chat, Settings, Auth
+│       └── services/     # detectionService, authService, socialService
 ├── diagram/              # Sơ đồ kiến trúc, UML, ER
 ├── best (3).pt           # Model YOLOv8 đã train (22 MB)
 └── Train_YOLOv8_DeepSORT_Bottle_Can (3).ipynb   # Notebook huấn luyện
@@ -137,6 +137,22 @@ Sau đó:
 
 > Không dùng `localhost` trên điện thoại — `localhost` trỏ về chính điện thoại.
 
+### 3.2. Tính năng cộng đồng (lưu offline trên máy)
+
+App có thêm 2 tab **Cộng đồng** và **Tin nhắn**. Toàn bộ dữ liệu lưu cục bộ bằng file JSON (`expo-file-system` trên mobile, `localStorage` trên web) — **không cần backend**.
+
+| Tính năng | Cách dùng |
+|---|---|
+| Bảng tin + đăng bài | Tab **Cộng đồng** → nút *Đăng bài*. Bài có thể đính kèm số liệu chai/lon |
+| Like / bình luận | Nút tim và *Bình luận* dưới mỗi bài |
+| Follow + hồ sơ | Bấm vào tên/avatar để mở hồ sơ, xem bài đăng và theo dõi |
+| Chat 1-1 | Tab **Tin nhắn** → chọn thành viên, hoặc nút *Nhắn tin* trong hồ sơ |
+| Chia sẻ kết quả | Tab **Thống kê** → nút *Chia sẻ* để đăng kèm số liệu hiện tại |
+
+Để thử nhiều người dùng trên cùng một máy: đăng xuất rồi đăng ký tài khoản mới — các tài khoản chia sẻ chung dữ liệu cục bộ.
+
+> Dữ liệu **không đồng bộ giữa các điện thoại**. Muốn chat/feed thật giữa nhiều máy cần thay lớp `src/services/socialService.ts` bằng backend API (chỉ cần giữ nguyên chữ ký hàm).
+
 ## 4. API của server
 
 | Method | Endpoint | Chức năng |
@@ -161,6 +177,7 @@ Tham số form của 2 endpoint video: `conf` (0–1), `direction` (`left_to_rig
 | Request đầu tiên chậm bất thường (chục giây) | Nguyên nhân là `torch.backends.cudnn.benchmark = True` — phải để `False` (đã set sẵn trong code) |
 | `[libopenh264]` khi ghi video | Server tự tải DLL; nếu tải thất bại do mất mạng, video ghi bằng `mp4v` thay thế |
 | `CUDA out of memory` | Giảm `YOLO_IMGSZ` (vd 512), hoặc đóng ứng dụng khác đang dùng GPU |
+| Bảng tin/Tin nhắn trống trơn | Dữ liệu xã hội lưu cục bộ theo máy; đăng ký thêm tài khoản để có người tương tác |
 
 ## 6. Huấn luyện lại model
 

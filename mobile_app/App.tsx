@@ -13,8 +13,10 @@ import { COLORS, SPACING } from './src/theme';
 import {
   AppSettings,
   AuthUser,
+  CountSnapshot,
   CountsState,
   DetectionEvent,
+  SocialUser,
   TabKey,
 } from './src/types';
 import { AuthScreen } from './src/screens/AuthScreen';
@@ -22,12 +24,16 @@ import { MonitorScreen } from './src/screens/MonitorScreen';
 import { UploadScreen } from './src/screens/UploadScreen';
 import { AnalyticsScreen } from './src/screens/AnalyticsScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
+import { SocialScreen } from './src/screens/SocialScreen';
+import { ChatScreen } from './src/screens/ChatScreen';
 import { logoutAccount, restoreAuthSession } from './src/services/authService';
 
 const TABS: { key: TabKey; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
   { key: 'monitor', label: 'Giám sát', icon: 'videocam-outline' },
   { key: 'upload', label: 'Upload', icon: 'cloud-upload-outline' },
   { key: 'analytics', label: 'Thống kê', icon: 'stats-chart-outline' },
+  { key: 'social', label: 'Cộng đồng', icon: 'people-outline' },
+  { key: 'chat', label: 'Tin nhắn', icon: 'chatbubbles-outline' },
   { key: 'settings', label: 'Cài đặt', icon: 'settings-outline' },
 ];
 
@@ -38,6 +44,8 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('monitor');
   const [counts, setCounts] = useState<CountsState>({ bottle: 0, can: 0 });
   const [history, setHistory] = useState<DetectionEvent[]>([]);
+  const [pendingShare, setPendingShare] = useState<CountSnapshot | null>(null);
+  const [chatPeer, setChatPeer] = useState<SocialUser | null>(null);
   const [settings, setSettings] = useState<AppSettings>({
     mode: 'roboflow',
     confThreshold: 0.35,
@@ -81,6 +89,19 @@ export default function App() {
       bottle: prev.bottle + batch.bottle,
       can: prev.can + batch.can,
     }));
+  }, []);
+
+  const handleShareCounts = useCallback(
+    (snapshot?: CountSnapshot) => {
+      setPendingShare(snapshot ?? { bottle: counts.bottle, can: counts.can });
+      setActiveTab('social');
+    },
+    [counts]
+  );
+
+  const handleOpenChat = useCallback((peer: SocialUser) => {
+    setChatPeer(peer);
+    setActiveTab('chat');
   }, []);
 
   if (!authReady) {
@@ -159,6 +180,23 @@ export default function App() {
               counts={counts}
               history={history}
               onClearHistory={() => setHistory([])}
+              onShare={handleShareCounts}
+            />
+          )}
+          {activeTab === 'social' && (
+            <SocialScreen
+              currentUser={currentUser}
+              counts={counts}
+              onOpenChat={handleOpenChat}
+              pendingShare={pendingShare}
+              onConsumePendingShare={() => setPendingShare(null)}
+            />
+          )}
+          {activeTab === 'chat' && (
+            <ChatScreen
+              currentUser={currentUser}
+              initialPeer={chatPeer}
+              onConsumeInitialPeer={() => setChatPeer(null)}
             />
           )}
           {activeTab === 'settings' && (

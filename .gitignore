@@ -1,0 +1,32 @@
+# Python / server
+yolo_server/.venv/
+yolo_server/__pycache__/
+yolo_server/outputs/
+__pycache__/
+*.pyc
+
+# Node / Expo
+node_modules/
+mobile_app/.expo/
+mobile_app/dist/
+mobile_app/web-build/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Datasets & archives (quá lớn cho Git)
+dataset_bottle/
+dataset_can/
+bottle_can_balanced/
+bottle_can_merged/
+*.zip
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005.708 394" width="1005.708" height="394" style="--bg:#FFFFFF;--fg:#18181B;--line:#52525B;--muted:#52525B;--surface:#F8FAFC;--border:#94A3B8;--accent:#18181B;background:#FFFFFF">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; }
+  svg {
+    /* Light / White theme variables */
+    --_text:          #18181B;
+    --_text-sec:      #3F3F46;
+    --_text-muted:    #52525B;
+    --_text-faint:    #A1A1AA;
+    --_line:          #52525B;
+    --_arrow:         #18181B;
+    --_node-fill:     #F8FAFC;
+    --_node-stroke:   #94A3B8;
+    --_group-fill:    #FFFFFF;
+    --_group-hdr:     #F1F5F9;
+    --_inner-stroke:  #CBD5E1;
+    --_key-badge:     #E2E8F0;
+  }
+</style>
+<defs>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF" />
+<polyline class="er-relationship" data-entity1="USER_ACCOUNT" data-entity2="APP_SETTINGS" data-cardinality1="one" data-cardinality2="one" data-identifying="true" data-label="configures" points="180.2,101 420.93399999999997,101" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="USER_ACCOUNT" data-entity2="COUNTING_SESSION" data-cardinality1="one" data-cardinality2="one" data-identifying="true" data-label="operates" points="180.2,149 190.2,149 190.2,282 421.49199999999996,282" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="COUNTING_SESSION" data-entity2="DETECTION_EVENT" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="records" points="580.376,282 809.788,282" fill="none" stroke="var(--_line)" stroke-width="1" />
+<g class="entity" data-id="USER_ACCOUNT" data-label="USER_ACCOUNT">
+  <rect x="40" y="53" width="140.2" height="144" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="53" width="140.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="110.1" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">USER_ACCOUNT</text>
+  <line x1="40" y1="87" x2="180.2" y2="87" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="46" y="91" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="57.155" y="98" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="76.31" y="98" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="172.2" y="98" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id</tspan></text>
+  <text x="48" y="120" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="172.2" y="120" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">fullName</tspan></text>
+  <text x="48" y="142" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="172.2" y="142" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">email</tspan></text>
+  <text x="48" y="164" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="172.2" y="164" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">password</tspan></text>
+  <text x="48" y="186" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="172.2" y="186" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">createdAt</tspan></text>
+</g>
+<g class="entity" data-id="APP_SETTINGS" data-label="APP_SETTINGS">
+  <rect x="420.93399999999997" y="40" width="160" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="420.93399999999997" y="40" width="160" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="500.93399999999997" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">APP_SETTINGS</text>
+  <line x1="420.93399999999997" y1="74" x2="580.934" y2="74" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="428.93399999999997" y="85" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="572.934" y="85" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">mode</tspan></text>
+  <text x="428.93399999999997" y="107" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="572.934" y="107" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">confThreshold</tspan></text>
+  <text x="428.93399999999997" y="129" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="572.934" y="129" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">lineRatio</tspan></text>
+  <text x="428.93399999999997" y="151" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="572.934" y="151" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">direction</tspan></text>
+</g>
+<g class="entity" data-id="COUNTING_SESSION" data-label="COUNTING_SESSION">
+  <rect x="421.49199999999996" y="232" width="158.88399999999996" height="100" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="421.49199999999996" y="232" width="158.88399999999996" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="500.93399999999997" y="249" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">COUNTING_SESSION</text>
+  <line x1="421.49199999999996" y1="266" x2="580.376" y2="266" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="429.49199999999996" y="277" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="572.376" y="277" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">bottleCount</tspan></text>
+  <text x="429.49199999999996" y="299" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="572.376" y="299" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">canCount</tspan></text>
+  <text x="429.49199999999996" y="321" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="572.376" y="321" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">totalCount</tspan></text>
+</g>
+<g class="entity" data-id="DETECTION_EVENT" data-label="DETECTION_EVENT">
+  <rect x="809.788" y="210" width="155.91999999999996" height="144" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="809.788" y="210" width="155.91999999999996" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="887.748" y="227" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">DETECTION_EVENT</text>
+  <line x1="809.788" y1="244" x2="965.708" y2="244" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="815.788" y="248" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="826.943" y="255" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="846.098" y="255" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="957.708" y="255" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id</tspan></text>
+  <text x="817.788" y="277" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="957.708" y="277" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">trackId</tspan></text>
+  <text x="817.788" y="299" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="957.708" y="299" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">label</tspan></text>
+  <text x="817.788" y="321" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="957.708" y="321" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">confidence</tspan></text>
+  <text x="817.788" y="343" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="957.708" y="343" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">timestamp</tspan></text>
+</g>
+<line x1="184.2" y1="95" x2="184.2" y2="107" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="188.2" y1="95" x2="188.2" y2="107" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="416.93399999999997" y1="107" x2="416.93399999999997" y2="95" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="412.93399999999997" y1="107" x2="412.93399999999997" y2="95" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="184.2" y1="143" x2="184.2" y2="155" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="188.2" y1="143" x2="188.2" y2="155" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="417.49199999999996" y1="288" x2="417.49199999999996" y2="276" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="413.49199999999996" y1="288" x2="413.49199999999996" y2="276" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="584.376" y1="276" x2="584.376" y2="288" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="588.376" y1="276" x2="588.376" y2="288" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="805.788" y1="289" x2="793.788" y2="282" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="805.788" y1="282" x2="793.788" y2="282" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="805.788" y1="275" x2="793.788" y2="282" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="789.788" cy="282" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<rect x="270.2" y="90.85" width="60.734" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="300.567" y="101" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">configures</text>
+<rect x="208.13699999999997" y="271.85" width="52.418000000000006" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="234.34599999999998" y="282" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">operates</text>
+<rect x="670.655" y="271.85" width="48.854" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="695.082" y="282" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">records</text>
+</svg>
